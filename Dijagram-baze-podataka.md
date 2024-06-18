@@ -1,1 +1,1 @@
-![starbuck_clone_database_diagram](https://github.com/danilozdravkovic/StarbucksCloneAPI/assets/135167733/cd0082b9-6d34-4908-94b4-af9a7d04e56a)
+![Untitled](https://github.com/danilozdravkovic/StarbucksCloneAPI/assets/135167733/95fce6d7-1b59-4791-a172-4b018c382f12)
