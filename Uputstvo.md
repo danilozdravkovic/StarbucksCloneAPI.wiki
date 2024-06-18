@@ -5,4 +5,8 @@ Ako se projekat pokreće u Debug režimu - prilikom neuspešne validacije podata
 
 * U klasi SCContext promeniti parametar za konekciju sa bazom podataka u konstruktoru u odnosu na lokalnu masinu.
 * U SSMS-u kreirati bazu sa imenom StarbuckClone
-* U sledecoj sekciji se nalazi skripta za kreiranje baze podataka
+* U sledecoj sekciji se nalazi skripta za kreiranje baze podataka koju treba pokrenuti u napravljenoj StarbucskClone bazi
+
+## Kredencijali za logovanje
+* Autorizovan korisnik email:danilo@gmail.com password:Sifra1234 (ima sve privilegije autorizovanog korisnika)
+* Admin email:admin@gmail.com password:Sifra1234 (ima sve privilegije)
