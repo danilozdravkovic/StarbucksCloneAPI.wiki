@@ -1,15 +1,15 @@
 USE [master]
 GO
-/****** Object:  Database [StarbucksClone]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Database [StarbucksClone]    Script Date: 18/06/2024 19:03:24 ******/
 CREATE DATABASE [StarbucksClone]
  CONTAINMENT = NONE
  ON  PRIMARY 
-( NAME = N'StarbucksClone', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\StarbucksClone.mdf' , SIZE = 73728KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+( NAME = N'StarbucksClone', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\StarbucksClone.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
  LOG ON 
 ( NAME = N'StarbucksClone_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\StarbucksClone_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
  WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
 GO
-ALTER DATABASE [StarbucksClone] SET COMPATIBILITY_LEVEL = 160
+ALTER DATABASE [StarbucksClone] SET COMPATIBILITY_LEVEL = 140
 GO
 IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
 begin
@@ -82,7 +82,7 @@ ALTER DATABASE [StarbucksClone] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CL
 GO
 USE [StarbucksClone]
 GO
-/****** Object:  Table [dbo].[__EFMigrationsHistory]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[__EFMigrationsHistory]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -96,7 +96,7 @@ CREATE TABLE [dbo].[__EFMigrationsHistory](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[AddIns]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[AddIns]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -116,7 +116,7 @@ CREATE TABLE [dbo].[AddIns](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[CartLines]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[CartLines]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -132,7 +132,7 @@ CREATE TABLE [dbo].[CartLines](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[CartLinesAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[CartLinesAddIns]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -149,7 +149,7 @@ CREATE TABLE [dbo].[CartLinesAddIns](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[LinkPositions]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[LinkPositions]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -166,7 +166,7 @@ CREATE TABLE [dbo].[LinkPositions](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[NavigationLinks]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[NavigationLinks]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -187,7 +187,7 @@ CREATE TABLE [dbo].[NavigationLinks](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[OrderLines]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[OrderLines]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -206,7 +206,7 @@ CREATE TABLE [dbo].[OrderLines](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[OrderLinesAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[OrderLinesAddIns]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -226,7 +226,7 @@ CREATE TABLE [dbo].[OrderLinesAddIns](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Orders]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[Orders]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -245,7 +245,7 @@ CREATE TABLE [dbo].[Orders](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[ProductCategories]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[ProductCategories]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -263,7 +263,7 @@ CREATE TABLE [dbo].[ProductCategories](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Products]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[Products]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -284,7 +284,7 @@ CREATE TABLE [dbo].[Products](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[ProductsCustomAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[ProductsCustomAddIns]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -300,7 +300,7 @@ CREATE TABLE [dbo].[ProductsCustomAddIns](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[ProductsIncludedAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[ProductsIncludedAddIns]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -316,7 +316,7 @@ CREATE TABLE [dbo].[ProductsIncludedAddIns](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[ProductsSizes]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[ProductsSizes]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -331,7 +331,7 @@ CREATE TABLE [dbo].[ProductsSizes](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Roles]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[Roles]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -349,7 +349,7 @@ CREATE TABLE [dbo].[Roles](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[RoleUseCases]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[RoleUseCases]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -364,7 +364,7 @@ CREATE TABLE [dbo].[RoleUseCases](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Sizes]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[Sizes]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -383,7 +383,7 @@ CREATE TABLE [dbo].[Sizes](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[UseCasesAuditLogs]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[UseCasesAuditLogs]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -400,7 +400,7 @@ CREATE TABLE [dbo].[UseCasesAuditLogs](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Users]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[Users]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -422,7 +422,7 @@ CREATE TABLE [dbo].[Users](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[UserUseCases]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Table [dbo].[UserUseCases]    Script Date: 18/06/2024 19:03:24 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -437,31 +437,317 @@ CREATE TABLE [dbo].[UserUseCases](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_AddIns_ParentId]    Script Date: 18/06/2024 17:38:34 ******/
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602115511_UsersCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602131139_ProductCategoriesCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602131836_ProductsCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602132309_DeleteBehaviorModifiedOnProductCategories', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602134133_SizesCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602140930_AddInsCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602160413_OrderLinesCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602161014_OrderLinesAddInsCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602162212_OrdersCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602162732_ChangedTableNames', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602164017_OrderLinesCreatedd', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240602164717_OrderLinesAddInsCreatedd', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240603201230_NavigationLinksCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240603201851_UseCasesAuditLogsCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240606090004_AddRoleIdToUsersTable', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240606090237_RolesCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240606092415_UserAndRoleUseCasesCreated', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240606163029_UserRoleIdSetToNullable', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240606191136_PriceTablesAdded', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240606201640_ImageConfigurationChange', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240608142133_PriceColumnToProductsAdded', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240608143748_ColumPriceAdded', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240608160028_CartRemovedFromEntity', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240608164255_AddInsModified', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240608174953_PumpColumnSetToNotNull', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240613173911_AddInsPumpAsNullable', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240614145549_RemovePriceFromLines', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240616162941_AddedRelationshipBetweenCartLineAddInsAndAddIns', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240617121916_SelectedAddedtToAddIns', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240617125136_SelectedModified', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240618105153_RestricDeleteBehaviorAdded', N'8.0.6')
+GO
+INSERT [dbo].[__EFMigrationsHistory] ([MigrationId], [ProductVersion]) VALUES (N'20240618110113_AddInSelectedDefaultValueFalse', N'8.0.6')
+GO
+SET IDENTITY_INSERT [dbo].[AddIns] ON 
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (1, N'Milk', NULL, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(0.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (2, N'Oatmilk', 1, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(2.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (3, N'Heavy Cream', 1, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(1.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (4, N'Nonfat Milk', 1, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(1.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (5, N'Flavors', NULL, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(0.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (6, N'Toffeenut Syrup pumps', 5, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(2.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (7, N'Cold Foams', NULL, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(0.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (8, N'Oleato Golden Foam', 7, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(4.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (9, N'Extra Oleato Golden Foam', 7, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(6.00 AS Decimal(18, 2)), 0)
+GO
+INSERT [dbo].[AddIns] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive], [Price], [Selected]) VALUES (11, N'Light Oleato Golden Foam', 7, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(5.00 AS Decimal(18, 2)), 0)
+GO
+SET IDENTITY_INSERT [dbo].[AddIns] OFF
+GO
+SET IDENTITY_INSERT [dbo].[OrderLines] ON 
+GO
+INSERT [dbo].[OrderLines] ([Id], [OrderId], [ProductId], [SizeVolume], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (1, 1, 1, N'tall', CAST(N'2024-06-18T16:49:39.1313532' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[OrderLines] ([Id], [OrderId], [ProductId], [SizeVolume], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (2, 1, 2, N'venti', CAST(N'2024-06-18T16:49:39.1313553' AS DateTime2), NULL, 1)
+GO
+SET IDENTITY_INSERT [dbo].[OrderLines] OFF
+GO
+SET IDENTITY_INSERT [dbo].[OrderLinesAddIns] ON 
+GO
+INSERT [dbo].[OrderLinesAddIns] ([Id], [OrderLineId], [AddIn], [Pump], [CreatedAt], [UpdatedAt], [IsActive], [AddInPrice]) VALUES (1, 1, N'Oatmilk', NULL, CAST(N'2024-06-18T16:49:39.1313542' AS DateTime2), NULL, 1, CAST(2.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[OrderLinesAddIns] ([Id], [OrderLineId], [AddIn], [Pump], [CreatedAt], [UpdatedAt], [IsActive], [AddInPrice]) VALUES (2, 1, N'Toffeenut Syrup pumps', 2, CAST(N'2024-06-18T16:49:39.1313548' AS DateTime2), NULL, 1, CAST(4.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[OrderLinesAddIns] ([Id], [OrderLineId], [AddIn], [Pump], [CreatedAt], [UpdatedAt], [IsActive], [AddInPrice]) VALUES (3, 2, N'Nonfat Milk', NULL, CAST(N'2024-06-18T16:49:39.1313576' AS DateTime2), NULL, 1, CAST(1.00 AS Decimal(18, 2)))
+GO
+SET IDENTITY_INSERT [dbo].[OrderLinesAddIns] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Orders] ON 
+GO
+INSERT [dbo].[Orders] ([Id], [UserId], [Address], [CreatedAt], [UpdatedAt], [IsActive], [TotalPrice]) VALUES (1, 1, N'Igmanska 14 Beograd', CAST(N'2024-06-18T16:49:39.1312307' AS DateTime2), NULL, 1, CAST(50.00 AS Decimal(18, 2)))
+GO
+SET IDENTITY_INSERT [dbo].[Orders] OFF
+GO
+SET IDENTITY_INSERT [dbo].[ProductCategories] ON 
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (1, N'Drinks', NULL, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (2, N'HotCoffees', 1, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (3, N'Americanos', 2, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (4, N'Brewed Coffees', 2, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (5, N'Cappuccinos', 2, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (6, N'Cold Coffees', 1, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (7, N'Cold Brews', 6, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (8, N'Nitro Cold Brews', 6, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (9, N'Food', NULL, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (10, N'Bakery', 9, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (11, N'Cake Pops', 10, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (12, N'Lunch', 9, CAST(N'2024-06-18T18:25:49.9666667' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (13, N'Bagels', 10, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (18, N'Warm Sandwiches', 12, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[ProductCategories] ([Id], [Name], [ParentId], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (19, N'Protein Boxes', 12, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+SET IDENTITY_INSERT [dbo].[ProductCategories] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Products] ON 
+GO
+INSERT [dbo].[Products] ([Id], [ImageSrc], [Name], [Calories], [CategoryId], [CreatedAt], [UpdatedAt], [IsActive], [InitialPrice]) VALUES (1, N'13005687-04ca-4571-859b-b6f5bf5c0378.avif', N'Caffe Americano', 5, 3, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(5.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[Products] ([Id], [ImageSrc], [Name], [Calories], [CategoryId], [CreatedAt], [UpdatedAt], [IsActive], [InitialPrice]) VALUES (2, N'6cdec9d2-92ec-4270-8d45-f2b07bb242b0.avif', N'Cappucino', 70, 5, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(7.00 AS Decimal(18, 2)))
+GO
+INSERT [dbo].[Products] ([Id], [ImageSrc], [Name], [Calories], [CategoryId], [CreatedAt], [UpdatedAt], [IsActive], [InitialPrice]) VALUES (3, N'8cf83eac-9350-464a-980d-08bf5848737c.avif', N'Plain Bagel', 290, 13, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1, CAST(4.00 AS Decimal(18, 2)))
+GO
+SET IDENTITY_INSERT [dbo].[Products] OFF
+GO
+INSERT [dbo].[ProductsSizes] ([ProductId], [SizeId]) VALUES (1, 1)
+GO
+INSERT [dbo].[ProductsSizes] ([ProductId], [SizeId]) VALUES (2, 1)
+GO
+INSERT [dbo].[ProductsSizes] ([ProductId], [SizeId]) VALUES (1, 2)
+GO
+INSERT [dbo].[ProductsSizes] ([ProductId], [SizeId]) VALUES (2, 2)
+GO
+INSERT [dbo].[ProductsSizes] ([ProductId], [SizeId]) VALUES (1, 3)
+GO
+INSERT [dbo].[ProductsSizes] ([ProductId], [SizeId]) VALUES (2, 3)
+GO
+INSERT [dbo].[ProductsSizes] ([ProductId], [SizeId]) VALUES (2, 4)
+GO
+SET IDENTITY_INSERT [dbo].[Sizes] ON 
+GO
+INSERT [dbo].[Sizes] ([Id], [Name], [SizeVolume], [AdditionalCalories], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (1, N'tall', 12, 20, CAST(N'2024-06-19T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[Sizes] ([Id], [Name], [SizeVolume], [AdditionalCalories], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (2, N'grande', 16, 40, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[Sizes] ([Id], [Name], [SizeVolume], [AdditionalCalories], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (3, N'venti', 24, 90, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+INSERT [dbo].[Sizes] ([Id], [Name], [SizeVolume], [AdditionalCalories], [CreatedAt], [UpdatedAt], [IsActive]) VALUES (4, N'trenta', 30, 135, CAST(N'2024-06-18T00:00:00.0000000' AS DateTime2), NULL, 1)
+GO
+SET IDENTITY_INSERT [dbo].[Sizes] OFF
+GO
+SET IDENTITY_INSERT [dbo].[UseCasesAuditLogs] ON 
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (1, N'test', N'User registration', CAST(N'2024-06-18T16:39:26.2559565' AS DateTime2), N'{"Email":"danilo@gmail.com","Username":"Dane","FirstName":"Danilo","LastName":"Zdravkovic","Password":"Sifra1234","RoleId":null}')
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (2, N'test', N'User registration', CAST(N'2024-06-18T16:40:01.6906284' AS DateTime2), N'{"Email":"admin@gmail.com","Username":"admin","FirstName":"Admin","LastName":"Admin","Password":"Sifra1234","RoleId":null}')
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (3, N'test', N'Change user access', CAST(N'2024-06-18T16:42:24.3735966' AS DateTime2), N'{"UserId":2,"UseCaseIds":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}')
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (4, N'Dane', N'Add a product to a cart', CAST(N'2024-06-18T16:46:57.9757380' AS DateTime2), N'{"ProductId":0,"SizeId":0,"AddIns":null}')
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (5, N'Dane', N'Add a product to a cart', CAST(N'2024-06-18T16:48:18.0531030' AS DateTime2), N'{"ProductId":1,"SizeId":1,"AddIns":[{"Id":2,"Pump":null},{"Id":6,"Pump":2}]}')
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (6, N'Dane', N'Add a product to a cart', CAST(N'2024-06-18T16:48:41.4455095' AS DateTime2), N'{"ProductId":2,"SizeId":3,"AddIns":[{"Id":4,"Pump":null}]}')
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (7, N'Dane', N'Create order', CAST(N'2024-06-18T16:49:24.4727583' AS DateTime2), N'{"Address":"Igmanska 14 Beograd","TotalPrice":null}')
+GO
+INSERT [dbo].[UseCasesAuditLogs] ([Id], [Username], [UseCaseName], [ExecutedAt], [Data]) VALUES (8, N'Dane', N'Create order', CAST(N'2024-06-18T16:49:38.8693213' AS DateTime2), N'{"Address":"Igmanska 14 Beograd","TotalPrice":50.0}')
+GO
+SET IDENTITY_INSERT [dbo].[UseCasesAuditLogs] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Users] ON 
+GO
+INSERT [dbo].[Users] ([Id], [Username], [FirstName], [LastName], [Email], [Password], [CreatedAt], [UpdatedAt], [IsActive], [RoleId]) VALUES (1, N'Dane', N'Danilo', N'Zdravkovic', N'danilo@gmail.com', N'$2a$10$twkVazHIIIdvSYOT/dSLdeYzCsmzNc9oksrg5mhjV1j.8v5MVnfj.', CAST(N'2024-06-18T16:39:29.9991041' AS DateTime2), NULL, 1, NULL)
+GO
+INSERT [dbo].[Users] ([Id], [Username], [FirstName], [LastName], [Email], [Password], [CreatedAt], [UpdatedAt], [IsActive], [RoleId]) VALUES (2, N'admin', N'Admin', N'Admin', N'admin@gmail.com', N'$2a$10$hIP5G.Y3bu5Zwln6QFCD8e4PpnlUJVnh7gCXsVyARhOhJs5fKxDaW', CAST(N'2024-06-18T16:40:02.1550254' AS DateTime2), NULL, 1, NULL)
+GO
+SET IDENTITY_INSERT [dbo].[Users] OFF
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 7)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 8)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 9)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 10)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 11)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 12)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 14)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 15)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 16)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 18)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 21)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 22)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (1, 23)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 1)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 2)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 3)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 4)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 5)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 6)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 7)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 8)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 9)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 10)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 11)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 12)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 13)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 14)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 15)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 16)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 17)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 18)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 19)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 20)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 21)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 22)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 23)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 24)
+GO
+INSERT [dbo].[UserUseCases] ([UserId], [UseCaseId]) VALUES (2, 25)
+GO
+/****** Object:  Index [IX_AddIns_ParentId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_AddIns_ParentId] ON [dbo].[AddIns]
 (
 	[ParentId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_CartLines_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_CartLines_ProductId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_CartLines_ProductId] ON [dbo].[CartLines]
 (
 	[ProductId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_CartLines_UserId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_CartLines_UserId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_CartLines_UserId] ON [dbo].[CartLines]
 (
 	[UserId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_CartLinesAddIns_AddInId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_CartLinesAddIns_AddInId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_CartLinesAddIns_AddInId] ON [dbo].[CartLinesAddIns]
 (
 	[AddInId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_CartLinesAddIns_CartLineId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_CartLinesAddIns_CartLineId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_CartLinesAddIns_CartLineId] ON [dbo].[CartLinesAddIns]
 (
 	[CartLineId] ASC
@@ -469,13 +755,13 @@ CREATE NONCLUSTERED INDEX [IX_CartLinesAddIns_CartLineId] ON [dbo].[CartLinesAdd
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_LinkPositions_Name]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_LinkPositions_Name]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_LinkPositions_Name] ON [dbo].[LinkPositions]
 (
 	[Name] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_NavigationLinks_LinkPositionId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_NavigationLinks_LinkPositionId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_NavigationLinks_LinkPositionId] ON [dbo].[NavigationLinks]
 (
 	[LinkPositionId] ASC
@@ -483,37 +769,37 @@ CREATE NONCLUSTERED INDEX [IX_NavigationLinks_LinkPositionId] ON [dbo].[Navigati
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_NavigationLinks_Name]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_NavigationLinks_Name]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_NavigationLinks_Name] ON [dbo].[NavigationLinks]
 (
 	[Name] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_NavigationLinks_ParentId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_NavigationLinks_ParentId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_NavigationLinks_ParentId] ON [dbo].[NavigationLinks]
 (
 	[ParentId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_OrderLines_OrderId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_OrderLines_OrderId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_OrderLines_OrderId] ON [dbo].[OrderLines]
 (
 	[OrderId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_OrderLines_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_OrderLines_ProductId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_OrderLines_ProductId] ON [dbo].[OrderLines]
 (
 	[ProductId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_OrderLinesAddIns_OrderLineId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_OrderLinesAddIns_OrderLineId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_OrderLinesAddIns_OrderLineId] ON [dbo].[OrderLinesAddIns]
 (
 	[OrderLineId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_Orders_UserId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Orders_UserId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_Orders_UserId] ON [dbo].[Orders]
 (
 	[UserId] ASC
@@ -521,19 +807,19 @@ CREATE NONCLUSTERED INDEX [IX_Orders_UserId] ON [dbo].[Orders]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_ProductCategories_Name]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_ProductCategories_Name]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_ProductCategories_Name] ON [dbo].[ProductCategories]
 (
 	[Name] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_ProductCategories_ParentId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_ProductCategories_ParentId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_ProductCategories_ParentId] ON [dbo].[ProductCategories]
 (
 	[ParentId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_Products_CategoryId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Products_CategoryId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_Products_CategoryId] ON [dbo].[Products]
 (
 	[CategoryId] ASC
@@ -541,25 +827,25 @@ CREATE NONCLUSTERED INDEX [IX_Products_CategoryId] ON [dbo].[Products]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_Products_Name]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Products_Name]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_Products_Name] ON [dbo].[Products]
 (
 	[Name] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_ProductsCustomAddIns_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_ProductsCustomAddIns_ProductId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_ProductsCustomAddIns_ProductId] ON [dbo].[ProductsCustomAddIns]
 (
 	[ProductId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_ProductsIncludedAddIns_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_ProductsIncludedAddIns_ProductId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_ProductsIncludedAddIns_ProductId] ON [dbo].[ProductsIncludedAddIns]
 (
 	[ProductId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_ProductsSizes_SizeId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_ProductsSizes_SizeId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_ProductsSizes_SizeId] ON [dbo].[ProductsSizes]
 (
 	[SizeId] ASC
@@ -567,7 +853,7 @@ CREATE NONCLUSTERED INDEX [IX_ProductsSizes_SizeId] ON [dbo].[ProductsSizes]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_Roles_Name]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Roles_Name]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_Roles_Name] ON [dbo].[Roles]
 (
 	[Name] ASC
@@ -575,7 +861,7 @@ CREATE UNIQUE NONCLUSTERED INDEX [IX_Roles_Name] ON [dbo].[Roles]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_Sizes_Name]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Sizes_Name]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_Sizes_Name] ON [dbo].[Sizes]
 (
 	[Name] ASC
@@ -583,7 +869,7 @@ CREATE UNIQUE NONCLUSTERED INDEX [IX_Sizes_Name] ON [dbo].[Sizes]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_Users_Email]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Users_Email]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_Users_Email] ON [dbo].[Users]
 (
 	[Email] ASC
@@ -591,7 +877,7 @@ CREATE UNIQUE NONCLUSTERED INDEX [IX_Users_Email] ON [dbo].[Users]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_Users_FirstName_LastName_Email_Username]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Users_FirstName_LastName_Email_Username]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_Users_FirstName_LastName_Email_Username] ON [dbo].[Users]
 (
 	[FirstName] ASC,
@@ -600,7 +886,7 @@ CREATE NONCLUSTERED INDEX [IX_Users_FirstName_LastName_Email_Username] ON [dbo].
 	[Username] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 GO
-/****** Object:  Index [IX_Users_RoleId]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Users_RoleId]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE NONCLUSTERED INDEX [IX_Users_RoleId] ON [dbo].[Users]
 (
 	[RoleId] ASC
@@ -608,7 +894,7 @@ CREATE NONCLUSTERED INDEX [IX_Users_RoleId] ON [dbo].[Users]
 GO
 SET ANSI_PADDING ON
 GO
-/****** Object:  Index [IX_Users_Username]    Script Date: 18/06/2024 17:38:34 ******/
+/****** Object:  Index [IX_Users_Username]    Script Date: 18/06/2024 19:03:25 ******/
 CREATE UNIQUE NONCLUSTERED INDEX [IX_Users_Username] ON [dbo].[Users]
 (
 	[Username] ASC
