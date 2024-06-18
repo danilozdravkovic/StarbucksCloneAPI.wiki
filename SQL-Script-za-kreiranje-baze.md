@@ -1,0 +1,773 @@
+USE [master]
+GO
+/****** Object:  Database [StarbucksClone]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE DATABASE [StarbucksClone]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'StarbucksClone', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\StarbucksClone.mdf' , SIZE = 73728KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'StarbucksClone_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\DATA\StarbucksClone_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [StarbucksClone] SET COMPATIBILITY_LEVEL = 160
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [StarbucksClone].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [StarbucksClone] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [StarbucksClone] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [StarbucksClone] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [StarbucksClone] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [StarbucksClone] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [StarbucksClone] SET  MULTI_USER 
+GO
+ALTER DATABASE [StarbucksClone] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [StarbucksClone] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [StarbucksClone] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [StarbucksClone] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [StarbucksClone] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [StarbucksClone] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [StarbucksClone] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [StarbucksClone] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [StarbucksClone]
+GO
+/****** Object:  Table [dbo].[__EFMigrationsHistory]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[__EFMigrationsHistory](
+	[MigrationId] [nvarchar](150) NOT NULL,
+	[ProductVersion] [nvarchar](32) NOT NULL,
+ CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY CLUSTERED 
+(
+	[MigrationId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[AddIns]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[AddIns](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](max) NULL,
+	[ParentId] [int] NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+	[Price] [decimal](18, 2) NOT NULL,
+	[Selected] [bit] NOT NULL,
+ CONSTRAINT [PK_AddIns] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CartLines]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CartLines](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[ProductId] [int] NOT NULL,
+	[SizeVolume] [nvarchar](20) NOT NULL,
+ CONSTRAINT [PK_CartLines] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CartLinesAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CartLinesAddIns](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CartLineId] [int] NOT NULL,
+	[Pump] [int] NULL,
+	[AddInPrice] [decimal](18, 2) NOT NULL,
+	[AddInId] [int] NOT NULL,
+ CONSTRAINT [PK_CartLinesAddIns] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[LinkPositions]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[LinkPositions](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](30) NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_LinkPositions] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[NavigationLinks]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[NavigationLinks](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](20) NOT NULL,
+	[LinkHref] [nvarchar](30) NOT NULL,
+	[ParentId] [int] NULL,
+	[PositionId] [int] NOT NULL,
+	[LinkPositionId] [int] NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_NavigationLinks] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[OrderLines]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OrderLines](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[OrderId] [int] NOT NULL,
+	[ProductId] [int] NOT NULL,
+	[SizeVolume] [nvarchar](20) NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_OrderLines] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[OrderLinesAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OrderLinesAddIns](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[OrderLineId] [int] NOT NULL,
+	[AddIn] [nvarchar](40) NOT NULL,
+	[Pump] [int] NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+	[AddInPrice] [decimal](18, 2) NOT NULL,
+ CONSTRAINT [PK_OrderLinesAddIns] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Orders]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Orders](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[UserId] [int] NOT NULL,
+	[Address] [nvarchar](60) NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+	[TotalPrice] [decimal](18, 2) NOT NULL,
+ CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductCategories]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductCategories](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](50) NOT NULL,
+	[ParentId] [int] NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_ProductCategories] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Products]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[ImageSrc] [nvarchar](max) NOT NULL,
+	[Name] [nvarchar](50) NOT NULL,
+	[Calories] [int] NOT NULL,
+	[CategoryId] [int] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+	[InitialPrice] [decimal](18, 2) NOT NULL,
+ CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductsCustomAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductsCustomAddIns](
+	[AddInId] [int] NOT NULL,
+	[ProductId] [int] NOT NULL,
+	[Pump] [int] NULL,
+ CONSTRAINT [PK_ProductsCustomAddIns] PRIMARY KEY CLUSTERED 
+(
+	[AddInId] ASC,
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductsIncludedAddIns]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductsIncludedAddIns](
+	[AddInId] [int] NOT NULL,
+	[ProductId] [int] NOT NULL,
+	[Pump] [int] NULL,
+ CONSTRAINT [PK_ProductsIncludedAddIns] PRIMARY KEY CLUSTERED 
+(
+	[AddInId] ASC,
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ProductsSizes]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ProductsSizes](
+	[ProductId] [int] NOT NULL,
+	[SizeId] [int] NOT NULL,
+ CONSTRAINT [PK_ProductsSizes] PRIMARY KEY CLUSTERED 
+(
+	[ProductId] ASC,
+	[SizeId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Roles]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Roles](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](30) NOT NULL,
+	[isDefault] [bit] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_Roles] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RoleUseCases]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RoleUseCases](
+	[RoleId] [int] NOT NULL,
+	[UseCaseId] [int] NOT NULL,
+ CONSTRAINT [PK_RoleUseCases] PRIMARY KEY CLUSTERED 
+(
+	[RoleId] ASC,
+	[UseCaseId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Sizes]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Sizes](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [nvarchar](30) NOT NULL,
+	[SizeVolume] [int] NOT NULL,
+	[AdditionalCalories] [int] NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_Sizes] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UseCasesAuditLogs]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UseCasesAuditLogs](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Username] [nvarchar](20) NOT NULL,
+	[UseCaseName] [nvarchar](50) NOT NULL,
+	[ExecutedAt] [datetime2](7) NOT NULL,
+	[Data] [nvarchar](max) NULL,
+ CONSTRAINT [PK_UseCasesAuditLogs] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Username] [nvarchar](20) NOT NULL,
+	[FirstName] [nvarchar](20) NULL,
+	[LastName] [nvarchar](50) NULL,
+	[Email] [nvarchar](60) NOT NULL,
+	[Password] [nvarchar](120) NOT NULL,
+	[CreatedAt] [datetime2](7) NOT NULL,
+	[UpdatedAt] [datetime2](7) NULL,
+	[IsActive] [bit] NOT NULL,
+	[RoleId] [int] NULL,
+ CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserUseCases]    Script Date: 18/06/2024 17:38:34 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserUseCases](
+	[UserId] [int] NOT NULL,
+	[UseCaseId] [int] NOT NULL,
+ CONSTRAINT [PK_UserUseCases] PRIMARY KEY CLUSTERED 
+(
+	[UserId] ASC,
+	[UseCaseId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_AddIns_ParentId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_AddIns_ParentId] ON [dbo].[AddIns]
+(
+	[ParentId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_CartLines_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_CartLines_ProductId] ON [dbo].[CartLines]
+(
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_CartLines_UserId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_CartLines_UserId] ON [dbo].[CartLines]
+(
+	[UserId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_CartLinesAddIns_AddInId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_CartLinesAddIns_AddInId] ON [dbo].[CartLinesAddIns]
+(
+	[AddInId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_CartLinesAddIns_CartLineId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_CartLinesAddIns_CartLineId] ON [dbo].[CartLinesAddIns]
+(
+	[CartLineId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_LinkPositions_Name]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_LinkPositions_Name] ON [dbo].[LinkPositions]
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_NavigationLinks_LinkPositionId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_NavigationLinks_LinkPositionId] ON [dbo].[NavigationLinks]
+(
+	[LinkPositionId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_NavigationLinks_Name]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_NavigationLinks_Name] ON [dbo].[NavigationLinks]
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_NavigationLinks_ParentId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_NavigationLinks_ParentId] ON [dbo].[NavigationLinks]
+(
+	[ParentId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_OrderLines_OrderId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_OrderLines_OrderId] ON [dbo].[OrderLines]
+(
+	[OrderId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_OrderLines_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_OrderLines_ProductId] ON [dbo].[OrderLines]
+(
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_OrderLinesAddIns_OrderLineId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_OrderLinesAddIns_OrderLineId] ON [dbo].[OrderLinesAddIns]
+(
+	[OrderLineId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Orders_UserId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_Orders_UserId] ON [dbo].[Orders]
+(
+	[UserId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_ProductCategories_Name]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_ProductCategories_Name] ON [dbo].[ProductCategories]
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_ProductCategories_ParentId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_ProductCategories_ParentId] ON [dbo].[ProductCategories]
+(
+	[ParentId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Products_CategoryId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_Products_CategoryId] ON [dbo].[Products]
+(
+	[CategoryId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Products_Name]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_Products_Name] ON [dbo].[Products]
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_ProductsCustomAddIns_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_ProductsCustomAddIns_ProductId] ON [dbo].[ProductsCustomAddIns]
+(
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_ProductsIncludedAddIns_ProductId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_ProductsIncludedAddIns_ProductId] ON [dbo].[ProductsIncludedAddIns]
+(
+	[ProductId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_ProductsSizes_SizeId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_ProductsSizes_SizeId] ON [dbo].[ProductsSizes]
+(
+	[SizeId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Roles_Name]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_Roles_Name] ON [dbo].[Roles]
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Sizes_Name]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_Sizes_Name] ON [dbo].[Sizes]
+(
+	[Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Users_Email]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_Users_Email] ON [dbo].[Users]
+(
+	[Email] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Users_FirstName_LastName_Email_Username]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_Users_FirstName_LastName_Email_Username] ON [dbo].[Users]
+(
+	[FirstName] ASC,
+	[LastName] ASC,
+	[Email] ASC,
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Users_RoleId]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE NONCLUSTERED INDEX [IX_Users_RoleId] ON [dbo].[Users]
+(
+	[RoleId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Users_Username]    Script Date: 18/06/2024 17:38:34 ******/
+CREATE UNIQUE NONCLUSTERED INDEX [IX_Users_Username] ON [dbo].[Users]
+(
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[AddIns] ADD  DEFAULT ((0.0)) FOR [Price]
+GO
+ALTER TABLE [dbo].[AddIns] ADD  DEFAULT (CONVERT([bit],(0))) FOR [Selected]
+GO
+ALTER TABLE [dbo].[CartLinesAddIns] ADD  DEFAULT ((0.0)) FOR [AddInPrice]
+GO
+ALTER TABLE [dbo].[CartLinesAddIns] ADD  DEFAULT ((0)) FOR [AddInId]
+GO
+ALTER TABLE [dbo].[NavigationLinks] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[NavigationLinks] ADD  DEFAULT (CONVERT([bit],(1))) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[OrderLinesAddIns] ADD  DEFAULT ((0.0)) FOR [AddInPrice]
+GO
+ALTER TABLE [dbo].[Orders] ADD  DEFAULT ((0.0)) FOR [TotalPrice]
+GO
+ALTER TABLE [dbo].[ProductCategories] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[ProductCategories] ADD  DEFAULT (CONVERT([bit],(1))) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Products] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Products] ADD  DEFAULT (CONVERT([bit],(1))) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Products] ADD  DEFAULT ((0.0)) FOR [InitialPrice]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT (CONVERT([bit],(1))) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[AddIns]  WITH CHECK ADD  CONSTRAINT [FK_AddIns_AddIns_ParentId] FOREIGN KEY([ParentId])
+REFERENCES [dbo].[AddIns] ([Id])
+GO
+ALTER TABLE [dbo].[AddIns] CHECK CONSTRAINT [FK_AddIns_AddIns_ParentId]
+GO
+ALTER TABLE [dbo].[CartLines]  WITH CHECK ADD  CONSTRAINT [FK_CartLines_Products_ProductId] FOREIGN KEY([ProductId])
+REFERENCES [dbo].[Products] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[CartLines] CHECK CONSTRAINT [FK_CartLines_Products_ProductId]
+GO
+ALTER TABLE [dbo].[CartLines]  WITH CHECK ADD  CONSTRAINT [FK_CartLines_Users_UserId] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[CartLines] CHECK CONSTRAINT [FK_CartLines_Users_UserId]
+GO
+ALTER TABLE [dbo].[CartLinesAddIns]  WITH CHECK ADD  CONSTRAINT [FK_CartLinesAddIns_AddIns_AddInId] FOREIGN KEY([AddInId])
+REFERENCES [dbo].[AddIns] ([Id])
+GO
+ALTER TABLE [dbo].[CartLinesAddIns] CHECK CONSTRAINT [FK_CartLinesAddIns_AddIns_AddInId]
+GO
+ALTER TABLE [dbo].[CartLinesAddIns]  WITH CHECK ADD  CONSTRAINT [FK_CartLinesAddIns_CartLines_CartLineId] FOREIGN KEY([CartLineId])
+REFERENCES [dbo].[CartLines] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[CartLinesAddIns] CHECK CONSTRAINT [FK_CartLinesAddIns_CartLines_CartLineId]
+GO
+ALTER TABLE [dbo].[NavigationLinks]  WITH CHECK ADD  CONSTRAINT [FK_NavigationLinks_LinkPositions_LinkPositionId] FOREIGN KEY([LinkPositionId])
+REFERENCES [dbo].[LinkPositions] ([Id])
+GO
+ALTER TABLE [dbo].[NavigationLinks] CHECK CONSTRAINT [FK_NavigationLinks_LinkPositions_LinkPositionId]
+GO
+ALTER TABLE [dbo].[NavigationLinks]  WITH CHECK ADD  CONSTRAINT [FK_NavigationLinks_NavigationLinks_ParentId] FOREIGN KEY([ParentId])
+REFERENCES [dbo].[NavigationLinks] ([Id])
+GO
+ALTER TABLE [dbo].[NavigationLinks] CHECK CONSTRAINT [FK_NavigationLinks_NavigationLinks_ParentId]
+GO
+ALTER TABLE [dbo].[OrderLines]  WITH CHECK ADD  CONSTRAINT [FK_OrderLines_Orders_OrderId] FOREIGN KEY([OrderId])
+REFERENCES [dbo].[Orders] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[OrderLines] CHECK CONSTRAINT [FK_OrderLines_Orders_OrderId]
+GO
+ALTER TABLE [dbo].[OrderLines]  WITH CHECK ADD  CONSTRAINT [FK_OrderLines_Products_ProductId] FOREIGN KEY([ProductId])
+REFERENCES [dbo].[Products] ([Id])
+GO
+ALTER TABLE [dbo].[OrderLines] CHECK CONSTRAINT [FK_OrderLines_Products_ProductId]
+GO
+ALTER TABLE [dbo].[OrderLinesAddIns]  WITH CHECK ADD  CONSTRAINT [FK_OrderLinesAddIns_OrderLines_OrderLineId] FOREIGN KEY([OrderLineId])
+REFERENCES [dbo].[OrderLines] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[OrderLinesAddIns] CHECK CONSTRAINT [FK_OrderLinesAddIns_OrderLines_OrderLineId]
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Users_UserId] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([Id])
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Users_UserId]
+GO
+ALTER TABLE [dbo].[ProductCategories]  WITH CHECK ADD  CONSTRAINT [FK_ProductCategories_ProductCategories_ParentId] FOREIGN KEY([ParentId])
+REFERENCES [dbo].[ProductCategories] ([Id])
+GO
+ALTER TABLE [dbo].[ProductCategories] CHECK CONSTRAINT [FK_ProductCategories_ProductCategories_ParentId]
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_ProductCategories_CategoryId] FOREIGN KEY([CategoryId])
+REFERENCES [dbo].[ProductCategories] ([Id])
+GO
+ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_ProductCategories_CategoryId]
+GO
+ALTER TABLE [dbo].[ProductsCustomAddIns]  WITH CHECK ADD  CONSTRAINT [FK_ProductsCustomAddIns_AddIns_AddInId] FOREIGN KEY([AddInId])
+REFERENCES [dbo].[AddIns] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsCustomAddIns] CHECK CONSTRAINT [FK_ProductsCustomAddIns_AddIns_AddInId]
+GO
+ALTER TABLE [dbo].[ProductsCustomAddIns]  WITH CHECK ADD  CONSTRAINT [FK_ProductsCustomAddIns_Products_ProductId] FOREIGN KEY([ProductId])
+REFERENCES [dbo].[Products] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsCustomAddIns] CHECK CONSTRAINT [FK_ProductsCustomAddIns_Products_ProductId]
+GO
+ALTER TABLE [dbo].[ProductsIncludedAddIns]  WITH CHECK ADD  CONSTRAINT [FK_ProductsIncludedAddIns_AddIns_AddInId] FOREIGN KEY([AddInId])
+REFERENCES [dbo].[AddIns] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsIncludedAddIns] CHECK CONSTRAINT [FK_ProductsIncludedAddIns_AddIns_AddInId]
+GO
+ALTER TABLE [dbo].[ProductsIncludedAddIns]  WITH CHECK ADD  CONSTRAINT [FK_ProductsIncludedAddIns_Products_ProductId] FOREIGN KEY([ProductId])
+REFERENCES [dbo].[Products] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsIncludedAddIns] CHECK CONSTRAINT [FK_ProductsIncludedAddIns_Products_ProductId]
+GO
+ALTER TABLE [dbo].[ProductsSizes]  WITH CHECK ADD  CONSTRAINT [FK_ProductsSizes_Products_ProductId] FOREIGN KEY([ProductId])
+REFERENCES [dbo].[Products] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsSizes] CHECK CONSTRAINT [FK_ProductsSizes_Products_ProductId]
+GO
+ALTER TABLE [dbo].[ProductsSizes]  WITH CHECK ADD  CONSTRAINT [FK_ProductsSizes_Sizes_SizeId] FOREIGN KEY([SizeId])
+REFERENCES [dbo].[Sizes] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[ProductsSizes] CHECK CONSTRAINT [FK_ProductsSizes_Sizes_SizeId]
+GO
+ALTER TABLE [dbo].[RoleUseCases]  WITH CHECK ADD  CONSTRAINT [FK_RoleUseCases_Roles_RoleId] FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Roles] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[RoleUseCases] CHECK CONSTRAINT [FK_RoleUseCases_Roles_RoleId]
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_Roles_RoleId] FOREIGN KEY([RoleId])
+REFERENCES [dbo].[Roles] ([Id])
+GO
+ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_Roles_RoleId]
+GO
+ALTER TABLE [dbo].[UserUseCases]  WITH CHECK ADD  CONSTRAINT [FK_UserUseCases_Users_UserId] FOREIGN KEY([UserId])
+REFERENCES [dbo].[Users] ([Id])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[UserUseCases] CHECK CONSTRAINT [FK_UserUseCases_Users_UserId]
+GO
+USE [master]
+GO
+ALTER DATABASE [StarbucksClone] SET  READ_WRITE 
+GO
