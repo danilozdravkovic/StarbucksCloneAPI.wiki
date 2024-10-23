@@ -1,2 +1,1 @@
-Link do skripte za kreiranje baze sa podacima:
-https://github.com/danilozdravkovic/StarbucksCloneAPI/blob/master/scripts/dbSetupScript.txt
+Link do skripte za kreiranje baze sa podacima "ovde":https://github.com/danilozdravkovic/StarbucksCloneAPI/blob/master/scripts/dbSetupScript.txt
